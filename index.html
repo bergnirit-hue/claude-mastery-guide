@@ -1034,16 +1034,23 @@ async function send(){
   scrollBottom();
 
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
+    // Use the serverless proxy on Vercel to avoid CORS restrictions.
+    // Fall back to a direct call (with the browser-allow header) only when
+    // running on localhost or as a local file — no proxy available there.
+    const isLocal = ['localhost','127.0.0.1',''].includes(location.hostname);
+    const url = isLocal ? 'https://api.anthropic.com/v1/messages' : '/api/chat';
+    const headers = {
+      'Content-Type':'application/json',
+      'x-api-key':KEY,
+      'anthropic-version':'2023-06-01'
+    };
+    if(isLocal) headers['anthropic-dangerous-allow-browser-usage']='true';
+
+    const res=await fetch(url,{
       method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'x-api-key':KEY,
-        'anthropic-version':'2023-06-01',
-        'anthropic-dangerous-allow-browser-usage':'true'
-      },
+      headers,
       body:JSON.stringify({
-        model:'claude-sonnet-4-6',
+        model:'claude-sonnet-4-5',
         max_tokens:1024,
         system:`You are Claude, acting as a hands-on practice partner for someone reading the "Claude Mastery Guide" — a 10-module interactive guide covering: prompting, tools, artifacts, agentic workflows, memory, multi-agent systems, real-world use cases, expert tips, and token/cost optimization.
 
@@ -1055,7 +1062,7 @@ Help the user practice exercises, understand concepts, and experiment with promp
     if(!res.ok){
       const err=await res.json().catch(()=>({}));
       HIST.pop();
-      addMsg('assistant','⚠️ Error ('+res.status+'): '+(err?.error?.message||'Unknown error')+(res.status===401?'\n\nYour API key may be invalid or expired. Sign out and try again.':''));
+      addMsg('assistant','⚠️ Error ('+res.status+'): '+(err?.error?.message||'Unknown error')+(res.status===401?'\n\nYour API key may be invalid or expired. Click "Sign out" below and re-enter it.':''));
     } else {
       const data=await res.json();
       const text=data.content.map(c=>c.text||'').join('');
@@ -1064,7 +1071,7 @@ Help the user practice exercises, understand concepts, and experiment with promp
     }
   } catch(err){
     typing.remove(); HIST.pop();
-    addMsg('assistant','⚠️ Network error. Make sure you\'re on a live server (not file://) or deploy this guide to a hosting service. See README.md for setup instructions.');
+    addMsg('assistant','⚠️ Connection error: '+err.message+'\n\nIf you\'re running locally, use a dev server (python3 -m http.server 8080) or vercel dev. If you\'re on the deployed site, please try again.');
   }
   BUSY=false;
   const btn=document.getElementById('chat-btn');

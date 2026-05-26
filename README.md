@@ -47,14 +47,16 @@ open index.html   # macOS
 ### Option 2 — Local dev server (recommended for chat)
 
 ```bash
-# Using Python (built into macOS/Linux)
+# Best option — emulates the Vercel serverless proxy locally
+npm i -g vercel
+cd claude-mastery-guide
+vercel dev
+# Open: http://localhost:3000
+
+# Simple static server (chat works via direct Anthropic call on localhost)
 cd claude-mastery-guide
 python3 -m http.server 8080
 # Open: http://localhost:8080
-
-# Or using Node.js
-npx serve .
-# Open the URL it shows
 ```
 
 ### Option 3 — Deploy to Vercel (one click, best experience)
@@ -113,9 +115,11 @@ To share a customized version with a pre-filled system prompt or context:
 
 ```
 claude-mastery-guide/
-├── index.html     ← The entire application (single file)
-├── README.md      ← This file
-└── .gitignore     ← Standard web gitignore
+├── index.html       ← The entire application (single file)
+├── api/
+│   └── chat.js      ← Vercel serverless proxy (fixes browser CORS for Anthropic API)
+├── README.md        ← This file
+└── .gitignore       ← Standard web gitignore
 ```
 
 ---
