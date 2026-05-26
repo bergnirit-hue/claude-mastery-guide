@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Mastery Guide — From Zero to Expert</title>
+<meta name="description" content="A complete, hands-on guide to mastering Claude and agentic AI — prompting, tools, artifacts, agents, tokens, and more.">
+<meta property="og:title" content="Claude Mastery Guide">
+<meta property="og:description" content="10 modules, 20 exercises, 40+ tips. Become a Claude expert.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* ── VARIABLES ──────────────────────────────────────────── */
+:root {
+  --bg:       #FFFFFF;
+  --bg2:      #F7F7F8;
+  --bg3:      #EEEEF2;
+  --t1:       #14142A;
+  --t2:       #4B4B6B;
+  --t3:       #8888AA;
+  --border:   #E4E4F0;
+  --border2:  #CECEE0;
+  --accent:   #7F77DD;
+  --acc-bg:   #EEEDFE;
+  --acc-dk:   #4B43B2;
+  --teal:     #0C6E56;
+  --teal-bg:  #DFFAEE;
+  --amber:    #854F0B;
+  --amb-bg:   #FEF0D9;
+  --coral:    #923D1E;
+  --cor-bg:   #FAEAE7;
+  --blue:     #185FA5;
+  --blue-bg:  #E6F1FB;
+  --green:    #22C55E;
+  --shadow:   0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.10);
+  --radius:   8px;
+  --radius-lg:12px;
+  --font:    'Inter', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', 'Fira Code', monospace;
+  --nav-w:    236px;
+  --chat-w:   360px;
+}
+[data-theme="dark"] {
+  --bg:      #0C0C1A;
+  --bg2:     #13132A;
+  --bg3:     #1C1C38;
+  --t1:      #E8E8F6;
+  --t2:      #9898B8;
+  --t3:      #5A5A80;
+  --border:  #26264A;
+  --border2: #36367A;
+  --acc-bg:  #1A1A3E;
+  --teal-bg: #0B2820;
+  --amb-bg:  #241800;
+  --cor-bg:  #260E00;
+  --blue-bg: #0E1F38;
+}
+
+/* ── RESET ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--t1);
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: var(--font); cursor: pointer; }
+input, select, textarea { font-family: var(--font); }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ── LEFT SIDEBAR ───────────────────────────────────────── */
+.sidebar {
+  width: var(--nav-w);
+  min-width: var(--nav-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform .25s;
+  z-index: 50;
+}
+.sb-header {
+  padding: 1.1rem 1rem .9rem;
+  border-bottom: 1px solid var(--border);
+}
+.sb-logo {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 600; color: var(--accent);
+  margin-bottom: .75rem;
+}
+.sb-logo i { font-size: 19px; }
+.prog-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+.prog-fill  { height: 3px; background: var(--accent); border-radius: 2px; transition: width .4s; }
+.prog-lbl   { font-size: 11px; color: var(--t3); }
+.nav-list   { flex: 1; overflow-y: auto; padding: .5rem 0; }
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: .42rem .9rem;
+  font-size: 12.5px; color: var(--t2);
+  cursor: pointer; transition: background .12s;
+  border-radius: 0;
+}
+.nav-item:hover  { background: var(--bg3); color: var(--t1); }
+.nav-item.active { background: var(--acc-bg); color: var(--acc-dk); font-weight: 500; }
+.nav-check {
+  width: 21px; height: 21px; border-radius: 50%;
+  background: var(--bg3); color: var(--t3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-weight: 600; flex-shrink: 0;
+  transition: all .2s;
+}
+.nav-check.done { background: var(--teal); color: #fff; }
+.sb-footer {
+  padding: .65rem .9rem;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 6px; align-items: center;
+}
+.ico-btn {
+  width: 30px; height: 30px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--t2); display: flex; align-items: center; justify-content: center;
+  font-size: 15px; transition: all .12s;
+}
+.ico-btn:hover { background: var(--bg3); color: var(--t1); }
+
+/* ── MAIN SCROLL ────────────────────────────────────────── */
+.main { flex: 1; overflow-y: auto; overflow-x: hidden; }
+.content { max-width: 730px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+
+/* ── HERO ───────────────────────────────────────────────── */
+.hero { margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.hero-eye  { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--t3); margin-bottom: .6rem; }
+.hero h1   { font-size: 30px; font-weight: 600; line-height: 1.25; margin-bottom: .65rem; }
+.hero h1 span { color: var(--accent); }
+.hero-desc { font-size: 15px; color: var(--t2); line-height: 1.75; max-width: 550px; }
+.badges    { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 1.1rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px;
+}
+.b-p { background: var(--acc-bg);  color: var(--acc-dk); }
+.b-t { background: var(--teal-bg); color: var(--teal);   }
+.b-a { background: var(--amb-bg);  color: var(--amber);  }
+.b-c { background: var(--cor-bg);  color: var(--coral);  }
+.b-b { background: var(--blue-bg); color: var(--blue);   }
+
+/* ── TOC ────────────────────────────────────────────────── */
+.toc {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.1rem 1.35rem; margin-bottom: 2.75rem;
+}
+.toc-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--t3); margin-bottom: .9rem; }
+.toc-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; }
+.toc-link  { font-size: 12.5px; color: var(--t2); cursor: pointer; padding: 3px 0; display: flex; align-items: center; gap: 6px; transition: color .12s; }
+.toc-link:hover { color: var(--accent); }
+.toc-num   { font-size: 10px; color: var(--t3); min-width: 20px; }
+
+/* ── MODULE ─────────────────────────────────────────────── */
+.module { margin-bottom: 4rem; scroll-margin-top: 16px; }
+.mod-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.6rem; }
+.mod-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--acc-bg); color: var(--acc-dk);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; flex-shrink: 0; margin-top: 2px;
+  transition: all .2s;
+}
+.mod-num.done { background: var(--teal-bg); color: var(--teal); }
+.mod-title  { font-size: 21px; font-weight: 600; line-height: 1.3; }
+.mod-sub    { font-size: 13px; color: var(--t2); margin-top: 2px; }
+.mod-done-badge {
+  display: none; margin-left: auto; flex-shrink: 0;
+  font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px;
+  background: var(--teal-bg); color: var(--teal); align-items: center; gap: 4px;
+}
+.mod-done-badge.show { display: flex; }
+.mod-body { font-size: 15px; line-height: 1.8; color: var(--t2); }
+.mod-body p { margin-bottom: .95rem; }
+.mod-body p:last-child { margin-bottom: 0; }
+.mod-body strong { color: var(--t1); font-weight: 500; }
+.mod-body h3 { font-size: 16px; font-weight: 600; color: var(--t1); margin: 1.5rem 0 .65rem; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+
+/* ── CARDS ──────────────────────────────────────────────── */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 10px; margin: 1.4rem 0; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; }
+.card-ico  { font-size: 20px; color: var(--accent); margin-bottom: .55rem; }
+.card-lbl  { font-size: 13px; font-weight: 500; margin-bottom: .28rem; }
+.card-desc { font-size: 12px; color: var(--t2); line-height: 1.55; }
+
+/* ── TIP ────────────────────────────────────────────────── */
+.tip {
+  display: flex; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .85rem 1rem; margin: .9rem 0;
+}
+.tip-ico  { color: #D4960A; font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+.tip-body { font-size: 13px; color: var(--t2); line-height: 1.65; }
+.tip-body strong { color: var(--t1); font-weight: 500; }
+
+/* ── PROMPT ANATOMY ─────────────────────────────────────── */
+.prompt-box {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; margin: 1.1rem 0;
+  font-size: 13.5px; line-height: 2.1;
+}
+.pt { border-radius: 4px; padding: 2px 6px; font-size: 13px; }
+.pt-r  { background: var(--teal-bg); color: var(--teal);  }
+.pt-c  { background: var(--blue-bg); color: var(--blue);  }
+.pt-t  { background: var(--acc-bg);  color: var(--acc-dk);}
+.pt-f  { background: var(--amb-bg);  color: var(--amber); }
+.pt-ct { background: var(--cor-bg);  color: var(--coral); }
+
+/* ── EXERCISE ───────────────────────────────────────────── */
+.exercise {
+  border-left: 3px solid var(--accent);
+  background: var(--acc-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.2rem; margin: 1.4rem 0;
+}
+.ex-head {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px; margin-bottom: .45rem;
+}
+.ex-label {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--acc-dk);
+  display: flex; align-items: center; gap: 5px;
+}
+.ex-check {
+  width: 23px; height: 23px; border-radius: 6px;
+  border: 1.5px solid var(--accent); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; transition: all .2s;
+}
+.ex-check.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ex-title { font-size: 14px; font-weight: 600; color: var(--t1); margin-bottom: .45rem; }
+.ex-body  { font-size: 13px; color: var(--t2); line-height: 1.7; }
+.ex-body ol { padding-left: 1.2rem; margin-top: .35rem; }
+.ex-body li { margin-bottom: .3rem; }
+.ex-prompt {
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: .6rem .9rem; margin-top: .7rem;
+  font-family: var(--mono); font-size: 12px; color: var(--t2); line-height: 1.6;
+}
+
+/* ── CODE ───────────────────────────────────────────────── */
+.code {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .8rem 1rem;
+  font-family: var(--mono); font-size: 12.5px; color: var(--t2);
+  line-height: 1.65; overflow-x: auto; margin: .7rem 0;
+  white-space: pre;
+}
+
+/* ── TOKEN VIS ──────────────────────────────────────────── */
+.token-row { display: flex; flex-wrap: wrap; gap: 4px; margin: .9rem 0 .35rem; }
+.tok { border-radius: 4px; padding: 2px 6px; font-family: var(--mono); font-size: 12px; border: 1px solid; }
+.tok-p { background: var(--acc-bg); border-color: var(--accent); color: var(--acc-dk); }
+.tok-t { background: var(--teal-bg); border-color: var(--teal); color: var(--teal); }
+.tok-a { background: var(--amb-bg); border-color: var(--amber); color: var(--amber); }
+
+/* ── PRICING TABLE ──────────────────────────────────────── */
+.price-table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 13px; }
+.price-table th {
+  background: var(--bg3); padding: .55rem .85rem; text-align: left;
+  font-weight: 500; font-size: 11.5px; color: var(--t3);
+  border-bottom: 1px solid var(--border);
+}
+.price-table td { padding: .65rem .85rem; border-bottom: 1px solid var(--border); color: var(--t2); }
+.price-table tr:last-child td { border-bottom: none; }
+.price-table .best   { color: var(--teal);  font-weight: 600; }
+.price-table .accent { color: var(--acc-dk); font-weight: 500; }
+
+/* ── CALCULATOR ─────────────────────────────────────────── */
+.calc-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; margin: 1.35rem 0; }
+.calc-title { font-size: 15px; font-weight: 600; margin-bottom: 1.1rem; }
+.calc-row   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: .9rem; }
+.calc-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: .9rem; }
+.calc-field label { font-size: 11.5px; color: var(--t3); font-weight: 500; display: block; margin-bottom: 4px; }
+.calc-field input,
+.calc-field select {
+  width: 100%; padding: 7px 10px;
+  border: 1px solid var(--border2); border-radius: var(--radius);
+  background: var(--bg); color: var(--t1); font-size: 13px;
+  outline: none; transition: border-color .15s;
+}
+.calc-field input:focus,
+.calc-field select:focus { border-color: var(--accent); }
+.calc-result {
+  background: var(--acc-bg); border-radius: var(--radius);
+  padding: 1rem; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: .75rem;
+}
+.cr-item   { text-align: center; }
+.cr-val    { font-size: 19px; font-weight: 600; color: var(--acc-dk); }
+.cr-label  { font-size: 10.5px; color: var(--t3); margin-top: 2px; }
+
+/* ── SECTION END MARKER ─────────────────────────────────── */
+.sec-end {
+  text-align: center; font-size: 11.5px; color: var(--t3);
+  display: flex; align-items: center; gap: 10px; margin: 1.5rem 0 .5rem;
+}
+.sec-end::before, .sec-end::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* ── CHAT PANEL ─────────────────────────────────────────── */
+.chat-panel {
+  width: var(--chat-w); min-width: var(--chat-w);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; background: var(--bg);
+  transition: transform .25s;
+  z-index: 50;
+}
+.chat-head {
+  padding: .9rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.chat-title {
+  font-size: 13.5px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.chat-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--border2);
+  transition: background .3s;
+}
+.chat-dot.on { background: var(--green); box-shadow: 0 0 0 2px rgba(34,197,94,.2); }
+.chat-msgs {
+  flex: 1; overflow-y: auto; padding: 1rem;
+  display: flex; flex-direction: column; gap: 11px;
+}
+.msg { display: flex; flex-direction: column; gap: 3px; }
+.msg-role {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--t3);
+}
+.msg.user .msg-role { color: var(--acc-dk); }
+.msg-bubble {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: .6rem .85rem;
+  font-size: 13px; line-height: 1.68; color: var(--t1);
+  white-space: pre-wrap; word-break: break-word;
+}
+.msg.user .msg-bubble { background: var(--acc-bg); border-color: transparent; color: var(--acc-dk); }
+.typing-wrap { display: flex; gap: 4px; padding: .4rem .5rem; }
+.typing-wrap span {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--t3);
+  animation: bounce 1.3s infinite;
+}
+.typing-wrap span:nth-child(2) { animation-delay: .2s; }
+.typing-wrap span:nth-child(3) { animation-delay: .4s; }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-5px)} }
+.chat-input-area {
+  padding: .8rem 1rem; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.chat-row { display: flex; gap: 8px; align-items: flex-end; }
+.chat-ta {
+  flex: 1; min-height: 38px; max-height: 96px;
+  padding: 8px 11px; border: 1px solid var(--border2);
+  border-radius: var(--radius); background: var(--bg); color: var(--t1);
+  font-size: 13.5px; line-height: 1.5; resize: none; outline: none;
+  transition: border-color .15s;
+}
+.chat-ta:focus { border-color: var(--accent); }
+.chat-ta::placeholder { color: var(--t3); }
+.chat-send {
+  width: 36px; height: 36px; border-radius: var(--radius);
+  background: var(--accent); color: #fff; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; transition: background .15s;
+}
+.chat-send:hover   { background: var(--acc-dk); }
+.chat-send:disabled{ opacity: .5; cursor: default; }
+.chat-hint {
+  font-size: 11px; color: var(--t3);
+  display: flex; align-items: center; gap: 5px;
+}
+.link-btn {
+  font-size: 11px; color: var(--t3); background: none; border: none;
+  text-decoration: underline; cursor: pointer; padding: 0;
+}
+.link-btn:hover { color: var(--t1); }
+.link-btn.red { color: var(--coral); }
+
+/* ── API KEY FORM ───────────────────────────────────────── */
+.apikey-form {
+  padding: 1.75rem; display: flex; flex-direction: column;
+  gap: 12px; flex: 1; justify-content: center;
+}
+.apikey-form h3 { font-size: 16px; font-weight: 600; }
+.apikey-form p  { font-size: 13px; color: var(--t2); line-height: 1.65; }
+.apikey-input {
+  width: 100%; padding: 9px 11px;
+  border: 1px solid var(--border2); border-radius: var(--radius);
+  background: var(--bg); color: var(--t1);
+  font-family: var(--mono); font-size: 12px; outline: none;
+}
+.apikey-input:focus { border-color: var(--accent); }
+.apikey-btn {
+  padding: 9px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius);
+  font-size: 14px; font-weight: 500; transition: background .15s;
+}
+.apikey-btn:hover { background: var(--acc-dk); }
+.apikey-warn { font-size: 11px; color: var(--t3); line-height: 1.55; }
+
+/* ── TOAST ──────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: #fff;
+  padding: .6rem 1.25rem; border-radius: 24px;
+  font-size: 13px; font-weight: 500; z-index: 9999;
+  box-shadow: 0 4px 16px rgba(127,119,221,.45);
+  display: flex; align-items: center; gap: 7px;
+  animation: slideUp .3s ease;
+  pointer-events: none;
+}
+@keyframes slideUp { from{opacity:0;transform:translateX(-50%) translateY(10px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .chat-panel { display: none; }
+  .chat-panel.mobile-open {
+    display: flex; position: fixed; right: 0; top: 0; bottom: 0;
+    box-shadow: var(--shadow-lg); z-index: 100;
+  }
+}
+@media (max-width: 768px) {
+  :root { --nav-w: 210px; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); }
+  .sidebar.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+  .content { padding: 1.5rem 1rem 4rem; }
+  .calc-row { grid-template-columns: 1fr; }
+  .calc-row-2 { grid-template-columns: 1fr; }
+}
+.fab {
+  display: none; position: fixed; bottom: 1.5rem; right: 1.5rem;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: none;
+  font-size: 22px; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-lg); z-index: 98; transition: background .15s;
+}
+.fab:hover { background: var(--acc-dk); }
+@media (max-width: 1200px) { .fab { display: flex; } }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 49; }
+.overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- Overlay for mobile -->
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<!-- ── LEFT SIDEBAR ── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo"><i class="ti ti-sparkles"></i> Claude Mastery</div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-lbl" id="prog-lbl">0 / 10 modules</div>
+  </div>
+  <nav class="nav-list" id="nav-list"></nav>
+  <div class="sb-footer">
+    <button class="ico-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle dark mode"><i class="ti ti-moon"></i></button>
+    <button class="ico-btn" onclick="resetProgress()" title="Reset progress"><i class="ti ti-refresh"></i></button>
+    <button class="ico-btn" onclick="toggleChat()" title="Open chat" style="margin-left:auto"><i class="ti ti-message-circle"></i></button>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main" id="main">
+  <div class="content">
+
+    <div class="hero">
+      <p class="hero-eye">Complete Mastery Guide · 10 Modules · Built for Claude.ai</p>
+      <h1>Become an Expert in<br><span>Claude &amp; Agentic AI</span></h1>
+      <p class="hero-desc">A practical, hands-on guide covering how Claude thinks, all its tools and capabilities, agentic workflows, multi-agent systems, the economics of tokens, and how to leverage everything for real work.</p>
+      <div class="badges">
+        <span class="badge b-p"><i class="ti ti-books"></i>&nbsp;10 Modules</span>
+        <span class="badge b-t"><i class="ti ti-checkup-list"></i>&nbsp;20 Exercises</span>
+        <span class="badge b-a"><i class="ti ti-bulb"></i>&nbsp;40+ Tips</span>
+        <span class="badge b-c"><i class="ti ti-robot"></i>&nbsp;Agentic AI</span>
+        <span class="badge b-b"><i class="ti ti-calculator"></i>&nbsp;Token Calculator</span>
+      </div>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <div class="toc-grid" id="toc-grid"></div>
+    </div>
+
+    <div id="modules-root"></div>
+
+  </div>
+</main>
+
+<!-- ── RIGHT CHAT PANEL ── -->
+<aside class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div class="chat-title">
+      <div class="chat-dot" id="chat-dot"></div>
+      Practice with Claude
+    </div>
+    <div style="display:flex;gap:5px">
+      <button class="ico-btn" onclick="clearChat()" title="Clear chat"><i class="ti ti-trash"></i></button>
+      <button class="ico-btn" onclick="toggleChat()" title="Close"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <div id="chat-inner" style="display:flex;flex-direction:column;flex:1;overflow:hidden"></div>
+</aside>
+
+<!-- FAB -->
+<button class="fab" onclick="toggleChat()" title="Open Claude chat">
+  <i class="ti ti-message-circle"></i>
+</button>
+
+<script>
+// ════════════════════════════════════════════════════════
+// MODULE DATA
+// ════════════════════════════════════════════════════════
+const MODS = [
+{id:'m1',n:'01',title:'How Claude Works',sub:'The mental model every expert needs',col:'b-p',
+content:`<p>Claude is a large language model (LLM) trained by Anthropic using Constitutional AI. At its core, it predicts the most helpful, accurate, and safe response given everything in its <strong>context window</strong> — the complete conversation history, uploaded files, tool results, and system instructions, all in one pass.</p>
+<p>Unlike a search engine, Claude doesn't "look things up" in real time. It draws on patterns from training, then applies reasoning to produce responses. This means it can write, code, analyze, and plan — but its knowledge has a cutoff date and it can make errors on very recent facts.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-brain"></i></div><div class="card-lbl">Context window</div><div class="card-desc">Everything Claude "sees" in one conversation. Current models handle 200k+ tokens — roughly 150k words — in a single pass.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-shield-check"></i></div><div class="card-lbl">Constitutional AI</div><div class="card-desc">Anthropic trains Claude with a set of values to decline harmful requests and be genuinely helpful — not just agreeable.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-bolt-off"></i></div><div class="card-lbl">No persistent memory</div><div class="card-desc">Each conversation starts fresh by default. Memory tools bridge sessions, but Claude doesn't remember you automatically.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-calendar-event"></i></div><div class="card-lbl">Knowledge cutoff</div><div class="card-desc">Training ended mid-2025. For recent events, enable web search. For reasoning, writing, and deep knowledge — Claude excels.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Mental model tip:</strong> Think of Claude as a brilliant collaborator who has read almost everything ever written, but has been offline since mid-2025. Give it context about recent events, your situation, and your goals — and it performs dramatically better.</div></div>`,
+exs:[
+{id:'m1e1',title:'Test the context window',
+prompt:'"I want to understand how you work. When I send you a message, what happens? Walk me through your process step by step."',
+steps:['Send the prompt above in a fresh conversation','Paste a long document and ask questions about specific content inside it','Start a NEW conversation — ask if Claude remembers the previous one (it won\'t)','This demonstrates the context window: everything in, nothing remembered after']},
+{id:'m1e2',title:'Find the knowledge boundary',
+prompt:'Ask: "What were the biggest tech news stories last week?" (needs search) vs. "Explain how transformer attention mechanisms work" (deep training knowledge)',
+steps:['Ask the current-events question — notice Claude searches or hedges','Ask the timeless technical question — notice the depth and fluency','This reveals when to rely on Claude\'s training vs. when to enable web search']}
+]},
+
+{id:'m2',n:'02',title:'Prompting Mastery',sub:'The single most important skill',col:'b-p',
+content:`<p>The quality of Claude's output is almost entirely determined by the quality of your prompt. A great prompt has five layers — not all are needed every time, but knowing them lets you dial up quality on demand.</p>
+<div class="prompt-box">
+<span class="pt pt-r">Role: You are a senior product designer.</span>&nbsp;
+<span class="pt pt-c">Context: I'm building a B2B SaaS onboarding flow for non-technical HR teams.</span>&nbsp;
+<span class="pt pt-t">Task: Write 5 microcopy variants for the "invite your team" empty state.</span>&nbsp;
+<span class="pt pt-f">Format: A numbered list, each under 20 words.</span>&nbsp;
+<span class="pt pt-ct">Constraint: Avoid technical jargon. Friendly, encouraging tone.</span>
+</div>
+<div class="badges" style="margin:.5rem 0 1.2rem">
+<span class="badge b-t">Role</span><span class="badge b-b">Context</span><span class="badge b-p">Task</span><span class="badge b-a">Format</span><span class="badge b-c">Constraint</span>
+</div>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-repeat"></i></div><div class="card-lbl">Iterative prompting</div><div class="card-desc">Start broad, refine each turn. "Make it shorter", "more formal", "add an example." Claude holds context throughout.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-arrows-split"></i></div><div class="card-lbl">Chain of thought</div><div class="card-desc">Add "think step by step" for complex reasoning. Dramatically improves accuracy on analysis, logic, and decisions.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-file-description"></i></div><div class="card-lbl">Few-shot examples</div><div class="card-desc">Give 2–3 examples of what good output looks like. Pattern-matching beats instructions alone every time.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-tags"></i></div><div class="card-lbl">XML structure</div><div class="card-desc">For complex prompts, wrap sections in &lt;context&gt;, &lt;task&gt;, &lt;examples&gt; tags. Helps Claude parse intent cleanly.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Instruct, don't ask:</strong> "Write me a summary" outperforms "Can you write me a summary?" Claude doesn't need permission — it needs direction. Remove all hedging from your prompts.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>If Claude misses the mark:</strong> Don't repeat yourself — change the framing. Add a role, give an example of desired output, or ask it to critique its own draft first before revising.</div></div>`,
+exs:[
+{id:'m2e1',title:'Prompt layering',
+prompt:'Build the same prompt in 4 passes: bare → add role → add context+task → add format+constraint',
+steps:['Send: "Write an email." — note the generic result','Add role: "You are a senior sales rep. Write a cold email."','Add context + task: "...to a VP of Engineering at a 50-person SaaS startup about our API monitoring tool."','Add format + constraint: "Under 150 words, subject line included. No buzzwords."','Compare all four outputs — notice the compounding improvement at each layer']},
+{id:'m2e2',title:'Chain of thought',
+prompt:'"Should I use React or Next.js for my project? Think step by step. First list the tradeoffs of each, then ask me 3 clarifying questions about my project before recommending."',
+steps:['Ask the question first without the step-by-step instruction','Then send the full prompt above','Notice how the structured version surfaces deeper reasoning','Apply this pattern to any decision or technical analysis task']}
+]},
+
+{id:'m3',n:'03',title:'Tools & Capabilities',sub:'What Claude can actually do',col:'b-t',
+content:`<p>Claude's power multiplies dramatically when you know which tools to activate. These built-in and connectable capabilities let Claude act in the world — not just generate text.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-world-search"></i></div><div class="card-lbl">Web search</div><div class="card-desc">Live search with cited sources. Enable via the globe icon in the toolbar. Beats the knowledge cutoff immediately.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-microscope"></i></div><div class="card-lbl">Deep research</div><div class="card-desc">Autonomous multi-step research across dozens of sources, synthesized into a structured report. Minutes of work for hours of value.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-terminal-2"></i></div><div class="card-lbl">Code execution</div><div class="card-desc">Claude runs Python in a sandbox. Upload a CSV, ask for analysis — it computes, charts, and exports results live.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-file-upload"></i></div><div class="card-lbl">File analysis</div><div class="card-desc">Upload PDFs, Word docs, images, spreadsheets. Claude reads, summarizes, extracts, and compares up to ~500 pages.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-brand-google-drive"></i></div><div class="card-lbl">Google integrations</div><div class="card-desc">Connect Drive, Gmail, Calendar via MCP. Claude finds files, drafts replies, and summarizes email threads directly.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-plug"></i></div><div class="card-lbl">MCP connectors</div><div class="card-desc">Model Context Protocol connects Claude to Slack, Jira, Notion, GitHub, and hundreds more services as native tools.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Activation tip:</strong> Web search and file upload are in the chat toolbar. MCP connectors live in Settings → Integrations. Start with one connector (Google Drive or Slack) and master it before adding more — each one multiplies Claude's usefulness for your specific work.</div></div>`,
+exs:[
+{id:'m3e1',title:'Web search + synthesis',
+prompt:'"What are the 3 most significant AI developments in the last 2 weeks? Summarize each in 2 sentences and cite your source." (enable the globe icon first)',
+steps:['Enable web search from the toolbar globe icon','Send the prompt above','Notice: Claude searches → reads sources → synthesizes → cites','Click at least one cited link to verify accuracy','Follow up: "Which of these matters most for software developers? Why?"']},
+{id:'m3e2',title:'File interrogation',
+prompt:'Upload any PDF, then ask: "Summarize the 5 key points. What questions does this leave unanswered? Rewrite the introduction for a non-technical audience."',
+steps:['Upload any PDF from your device (article, report, or contract)','Send all three questions in one message','Add: "What is the most surprising or controversial claim in this document?"','Notice Claude reads the entire file — not just the first pages']}
+]},
+
+{id:'m4',n:'04',title:'Artifacts & Code',sub:'Creating files, apps, and interactive outputs',col:'b-t',
+content:`<p>Artifacts are standalone outputs Claude creates that you can preview and download: documents, spreadsheets, presentations, React apps, HTML pages, SVG diagrams, and more. They're real, working files — not just text.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-file-word"></i></div><div class="card-lbl">Word / PDF docs</div><div class="card-desc">Ask for a report, proposal, or template — Claude creates a downloadable .docx or formatted PDF in seconds.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-brand-react"></i></div><div class="card-lbl">React apps</div><div class="card-desc">Claude builds interactive React components with Tailwind, rendered live in the chat window. Fully interactive.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-table"></i></div><div class="card-lbl">Spreadsheets</div><div class="card-desc">Create .xlsx files with formulas, charts, and conditional formatting from a description or uploaded data.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-presentation-analytics"></i></div><div class="card-lbl">Presentations</div><div class="card-desc">Full .pptx slide decks with layout, content, and speaker notes from a brief description.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Iterating on artifacts:</strong> After Claude creates one, say "make the header darker", "add a chart in section 3", or "add a copy button" — Claude edits in place. This is dramatically faster than starting over and is how power users work.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Code debugging:</strong> Paste any broken code and say "this isn't working, fix it and explain what was wrong." Then: "Are there edge cases this still doesn't handle?" Claude is an exceptional pair programmer — it explains, not just fixes.</div></div>`,
+exs:[
+{id:'m4e1',title:'Build a live React app',
+prompt:'"Build me a React habit tracker with 5 default habits, checkboxes for each day of the week, a streak counter per habit, and a progress bar. Use Tailwind. Make it look polished."',
+steps:['Send the prompt above','Interact with the rendered app directly in the chat','Ask: "Add a reset button that clears the current week"','Ask: "Change the color scheme to earthy greens"','This is the pattern for building any internal tool without deploying code']},
+{id:'m4e2',title:'Code debugging sprint',
+prompt:'Paste any piece of broken or messy code and say: "Fix this, explain what was wrong, list unhandled edge cases, and rewrite it with better readability and inline comments."',
+steps:['Find any code snippet you\'ve struggled with (or search online for a buggy example)','Paste it with the prompt above — all in one message','Notice Claude diagnoses, fixes, explains, and improves simultaneously','Ask: "Now write unit tests for this function" to see another capability layer']}
+]},
+
+{id:'m5',n:'05',title:'Agentic Workflows',sub:'Claude acting autonomously across multiple steps',col:'b-a',
+content:`<p>An agentic workflow is when Claude takes a <strong>series of actions</strong> — searching, reading files, writing code, calling APIs — to complete a goal without you guiding every individual step. This is the frontier of Claude's power and where the largest productivity gains live.</p>
+<p>Claude Code (the CLI tool) is the most powerful agentic interface for developers: give it a high-level goal and it reads your codebase, writes files, runs tests, and iterates until done.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-terminal"></i></div><div class="card-lbl">Claude Code</div><div class="card-desc">CLI coding agent. Install via npm, run in any project folder. Reads, writes, runs, and fixes code autonomously.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-browser"></i></div><div class="card-lbl">Claude in Chrome</div><div class="card-desc">Browser automation. Claude navigates sites, fills forms, extracts data, and completes web-based tasks on your behalf.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-sparkles"></i></div><div class="card-lbl">Deep research</div><div class="card-desc">Autonomous multi-step research: Claude plans a search strategy, sources multiple sites, and synthesizes a structured report.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-api"></i></div><div class="card-lbl">API + tool use</div><div class="card-desc">Via the API, give Claude tools (functions it can call). It decides when and how to use them to reach your goal.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Safety first:</strong> For high-stakes agentic tasks, include: "pause and confirm with me before any irreversible action." Especially important for file changes, emails, API calls, or purchases. Agentic = powerful, not reckless.</div></div>`,
+exs:[
+{id:'m5e1',title:'Deep research agent',
+prompt:'"Research the current state of AI regulation in the EU, US, and China. Compare the approaches and predict the 3 most important implications for startups building AI products in 2025–2026."',
+steps:['Click Deep Research in the toolbar (or ask Claude to do deep research)','Submit the prompt above with web search enabled','Watch Claude plan a research strategy, execute multiple searches, then synthesize','After receiving the report, ask 3 follow-up questions — it holds the full research context','Compare depth vs. a single web search answer']},
+{id:'m5e2',title:'Multi-step chained task',
+prompt:'"Search for the top 5 Python libraries for building REST APIs. For each: find the GitHub star count and latest version. Then recommend the best one for a small team and create a downloadable comparison table."',
+steps:['Enable web search, then send the prompt','Notice: search → extract → compare → create file — all in sequence','Watch how Claude announces each sub-task as it executes','This is the agentic pattern: high-level goal → autonomous execution → structured output']}
+]},
+
+{id:'m6',n:'06',title:'Memory & Context Management',sub:'Making Claude remember what matters',col:'b-a',
+content:`<p>Claude's memory is scoped to the current conversation by default — but several powerful mechanisms extend it. Understanding these is critical for getting consistent, personalized results over time.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-database"></i></div><div class="card-lbl">Auto memory</div><div class="card-desc">Claude.ai generates memories from conversations and recalls them in future chats automatically. View/edit in Settings → Memory.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-folders"></i></div><div class="card-lbl">Projects</div><div class="card-desc">Projects give Claude persistent context — custom instructions, uploaded files, and shared knowledge — across all conversations inside them.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-adjustments-horizontal"></i></div><div class="card-lbl">User preferences</div><div class="card-desc">Set your communication style, detail level, and tone in Settings. Claude adapts to you across every conversation.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-file-text"></i></div><div class="card-lbl">Context injection</div><div class="card-desc">Keep a "context brief" doc ready to paste at the start of new conversations. Takes 10 seconds and dramatically improves output quality.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Projects power tip:</strong> Create a Project for each major use case (Marketing, Engineering, Client Work). Upload your brand guide, codebase docs, or briefing materials. Every conversation in that project inherits all of it — no re-briefing needed.</div></div>`,
+exs:[
+{id:'m6e1',title:'Set up your first Project',
+prompt:'In Project instructions, write: your name and role, your company and what it does, your target customer, your communication style, and 3 things Claude should always keep in mind about your work.',
+steps:['Go to Projects in the left sidebar → New Project','Name it after your primary use case (e.g. "My Business" or "Work Hub")','Write the project instructions using the template above — be specific','Upload one key reference document (pitch deck, product spec, brand guide)','Start a conversation inside it — notice how it already knows your full context']}
+]},
+
+{id:'m7',n:'07',title:'Multi-Agent Systems',sub:'Claude orchestrating — and being orchestrated',col:'b-c',
+content:`<p>The most powerful AI workflows use multiple agents: one Claude as the "orchestrator" that plans and delegates, and others as "subagents" that execute specific tasks in parallel. This is how production AI systems are built today.</p>
+<p>The core insight: specialized agents working in parallel, with an orchestrator synthesizing results, consistently outperforms a single agent doing everything serially.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-topology-star"></i></div><div class="card-lbl">Orchestrator pattern</div><div class="card-desc">One Claude breaks a task into subtasks, routes each to the right agent or tool, and synthesizes the results into a final output.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-arrows-right-left"></i></div><div class="card-lbl">MCP servers</div><div class="card-desc">Model Context Protocol connects Claude to external services as callable tools. It's the "USB standard" for AI agent integrations.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-cpu"></i></div><div class="card-lbl">Claude in Claude</div><div class="card-desc">An artifact can call the Claude API to spin up another instance — for self-review, parallel generation, or quality gates.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-sitemap"></i></div><div class="card-lbl">Workflow tools</div><div class="card-desc">n8n, Zapier, and Make let non-developers build agentic pipelines with Claude as the intelligent decision-making layer.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Start simple:</strong> Connect one MCP tool, master how Claude uses it, then add the second. Once you've seen Claude work inside Slack or Google Drive, the orchestrator pattern becomes intuitive. Complexity compounds on a solid foundation.</div></div>`,
+exs:[
+{id:'m7e1',title:'Build a Claude-in-Claude app',
+prompt:'"Build a React app where I enter a job description, click Analyze, and it calls the Claude API to return: 5 tailored interview questions, a 3-bullet ideal candidate profile, and one culture-fit red-flag question. Show a loading spinner during the API call."',
+steps:['Send the prompt above','Test the live artifact — it\'s a real AI app running inside Claude','Ask: "Add a slider to set difficulty level from 1–5, passed to the API prompt"','Notice the pattern: React UI → Claude API → rendered result','This is the exact architecture for any AI-powered product you want to build']}
+]},
+
+{id:'m8',n:'08',title:'Real-World Use Cases',sub:'Applying Claude across your work and life',col:'b-c',
+content:`<p>Claude is most valuable when applied to <em>your specific work</em>. These are the highest-ROI use cases proven across thousands of professional users, with exact prompting patterns for each.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-writing"></i></div><div class="card-lbl">Content & copy</div><div class="card-desc">Blog posts, email campaigns, ad copy, social content. Give it your brand voice doc for consistent output at scale.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-chart-bar"></i></div><div class="card-lbl">Data analysis</div><div class="card-desc">Upload a CSV, paste data, or connect a spreadsheet. Ask for insights, patterns, or charts — no SQL or Python needed.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-scale"></i></div><div class="card-lbl">Legal & contracts</div><div class="card-desc">Summarize agreements, flag risky clauses, draft NDAs. Claude speeds the first pass enormously — a lawyer reviews the final.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-speakerphone"></i></div><div class="card-lbl">Strategy & planning</div><div class="card-desc">Business plans, GTM strategy, SWOT analysis, competitive positioning. Claude is an exceptional thinking partner.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-mail-forward"></i></div><div class="card-lbl">Communication</div><div class="card-desc">Difficult emails, client updates, presentations. Give Claude the context and your desired outcome — it handles the words.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-school"></i></div><div class="card-lbl">Learning & research</div><div class="card-desc">Ask Claude to teach you anything. Request ELI5 versions, analogies, or Socratic questions to test your own understanding.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>The highest-ROI move:</strong> Identify one task you do weekly that takes 30+ minutes. Build a prompt template that generates a first draft in 5 minutes. This single optimization, applied to your most frequent task, typically saves 2–5 hours every week.</div></div>`,
+exs:[
+{id:'m8e1',title:'Personal use case sprint',
+prompt:'"I spend [X] minutes every [week/day] doing [task]. Here\'s an example of what I produce: [paste example]. Create a reusable prompt template with [PLACEHOLDERS] that generates something similar from raw bullet-point inputs in under 5 minutes."',
+steps:['Identify your most time-consuming recurring writing or analysis task','Paste an actual example of your output (a report, email, or summary)','Send the prompt above — be very specific about the task and audience','Test the template immediately with this week\'s actual inputs','Refine once based on what the first draft gets wrong — save the final version']}
+]},
+
+{id:'m9',n:'09',title:'Expert Tips & Tricks',sub:'What separates power users from beginners',col:'b-p',
+content:`<p>These techniques don't appear in official docs but consistently separate people who get transformative results from those who get mediocre ones.</p>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Self-critique loop:</strong> After any important output ask: "What are the 3 weaknesses of this? What am I missing? How would an expert push back on it?" Claude's self-critique is often its most valuable output — and the most skipped step.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Start with the end:</strong> For complex documents: "I need a 5-page report structured as: exec summary, 3 findings, recommendations. Start by outlining it, then we'll fill each section." Structure before content always produces better results.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Build a prompt library:</strong> Save your best prompts in a Notion doc or notes app. After 3 months you'll have 25–40 "golden prompts" that reliably produce excellent results for your most frequent tasks. This library is a genuine professional asset.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Meta-prompting:</strong> Ask Claude to write better prompts for you: "I need to [goal]. Help me write the best possible prompt to give Claude for this." Meta-prompting unlocks a level of precision you can't reach by manual iteration alone.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Steelman the other side:</strong> After any recommendation: "Give me the 3 strongest arguments AGAINST this." This forces Claude to surface blind spots and assumptions that got skipped in the first pass.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Learn, don't just do:</strong> After Claude solves a problem: "Explain why your solution works and what I should understand to solve this myself next time." You build real skills alongside getting the immediate output.</div></div>`,
+exs:[
+{id:'m9e1',title:'The meta-prompt challenge',
+prompt:'"I\'m a [your role] who [describe your work]. Based on this, what are the 5 most powerful Claude use cases I probably haven\'t tried yet? For each, give me the exact prompt to use, tailored to my situation."',
+steps:['Send this inside your Project so Claude has your full context','Pick the 2 most interesting suggestions from the list','Try both immediately in the same conversation','Report which worked and ask Claude to refine anything that missed','Add the winners directly to your prompt library']},
+{id:'m9e2',title:'Self-critique loop',
+prompt:'Take any output Claude has given you. Ask: "Critique this response. What are its 3 weaknesses? What key information is missing? How would an expert in this field challenge it?"',
+steps:['Take the best output from any earlier exercise in this guide','Apply the critique prompt above to it','Notice the difference between the critique and the original output','Ask Claude to revise the original incorporating the critique','Compare v1 and v2 — this is the compound quality technique used by expert users']}
+]},
+
+{id:'m10',n:'10',title:'Tokens, Costs & Optimization',sub:'Understanding the economics of every Claude interaction',col:'b-a',
+content:`<p>Every interaction with Claude is measured in <strong>tokens</strong> — the fundamental unit of both input and output. Understanding tokens is essential for anyone using Claude at scale, building on the API, or simply wanting to use it efficiently.</p>
+
+<h3>What is a token?</h3>
+<p>A token is roughly <strong>4 characters</strong> or <strong>0.75 words</strong> in English. Claude processes text in these subword units — not characters or words. Common words are usually 1 token; rare or long words may be 2–4 tokens. Punctuation and spaces count too.</p>
+<div class="token-row">
+<span class="tok tok-p">Claude</span><span class="tok tok-t"> is</span><span class="tok tok-a"> a</span><span class="tok tok-p"> large</span><span class="tok tok-t"> language</span><span class="tok tok-a"> model</span><span class="tok tok-p"> built</span><span class="tok tok-t"> by</span><span class="tok tok-a"> Anthrop</span><span class="tok tok-p">ic</span><span class="tok tok-t"> .</span>
+</div>
+<p style="font-size:12px;color:var(--t3);margin-bottom:1.2rem">↑ 11 tokens for 10 words — punctuation is its own token; "Anthropic" splits into 2</p>
+
+<p>There are two billing types: <strong>input tokens</strong> (everything you send: your prompt, conversation history, uploaded files, system instructions) and <strong>output tokens</strong> (Claude's response). <strong>Output tokens cost 5× more than input tokens</strong> across all current models.</p>
+
+<h3>Current Pricing (May 2026)</h3>
+<table class="price-table">
+<thead><tr><th>Model</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><strong>Claude Haiku 4.5</strong></td><td class="best">$1.00</td><td class="best">$5.00</td><td>High-volume simple tasks, classification, extraction</td></tr>
+<tr><td><strong>Claude Sonnet 4.6</strong></td><td class="accent">$3.00</td><td class="accent">$15.00</td><td>Most production workloads, writing, analysis</td></tr>
+<tr><td><strong>Claude Opus 4.7</strong></td><td>$5.00</td><td>$25.00</td><td>Complex reasoning, highest quality, nuanced tasks</td></tr>
+</tbody>
+</table>
+
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Output costs 5×:</strong> A 1,000-token input costs $0.003 on Sonnet. A 1,000-token output costs $0.015. Shorter, more focused prompts that generate concise outputs are always more economical — and often better quality.</div></div>
+
+<h3>Cost-Saving Levers</h3>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-database-cog"></i></div><div class="card-lbl">Prompt caching</div><div class="card-desc">Reused system prompts or context cost 90% less as cached input. Essential for high-volume applications.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-stack-2"></i></div><div class="card-lbl">Batch API</div><div class="card-desc">For non-real-time tasks (analysis, generation, processing), Batch API cuts all costs by 50%. Results in under 24 hours.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-cut"></i></div><div class="card-lbl">Prompt efficiency</div><div class="card-desc">Remove pleasantries, repeated context, and preamble from production prompts. Concise prompts perform better and cost less.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-sort-ascending-2"></i></div><div class="card-lbl">Right-size the model</div><div class="card-desc">Use Haiku for classification/extraction (80% cheaper), Sonnet for most generation, Opus only for the most complex tasks.</div></div>
+</div>
+
+<h3>Interactive Cost Calculator</h3>
+<div class="calc-wrap">
+<div class="calc-title"><i class="ti ti-calculator" style="margin-right:6px;color:var(--accent)"></i>Estimate your Claude API costs</div>
+<div class="calc-row">
+<div class="calc-field"><label>Model</label>
+<select id="cm" onchange="calc()">
+<option value="h">Haiku 4.5 ($1/$5)</option>
+<option value="s" selected>Sonnet 4.6 ($3/$15)</option>
+<option value="o">Opus 4.7 ($5/$25)</option>
+</select></div>
+<div class="calc-field"><label>Input tokens / request</label><input type="number" id="ci" value="1000" min="1" oninput="calc()"></div>
+<div class="calc-field"><label>Output tokens / request</label><input type="number" id="co" value="500" min="1" oninput="calc()"></div>
+</div>
+<div class="calc-row-2">
+<div class="calc-field"><label>Requests per month</label><input type="number" id="cr" value="1000" min="1" oninput="calc()"></div>
+<div class="calc-field"><label>Optimization</label>
+<select id="cd" onchange="calc()">
+<option value="none">None — standard rates</option>
+<option value="batch">Batch API (−50% all)</option>
+<option value="cache">Prompt caching (−90% input)</option>
+<option value="both">Both combined (max savings)</option>
+</select></div>
+</div>
+<div class="calc-result" id="calc-out">
+<div class="cr-item"><div class="cr-val" id="r-req">—</div><div class="cr-label">Per request</div></div>
+<div class="cr-item"><div class="cr-val" id="r-mo">—</div><div class="cr-label">Monthly total</div></div>
+<div class="cr-item"><div class="cr-val" id="r-mil">—</div><div class="cr-label">Per 1M requests</div></div>
+</div>
+</div>
+
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Subscription vs API:</strong> The break-even between Claude Pro (~$20/mo) and direct API billing is ~3.7M Sonnet tokens/month. Below that, Pro wins. Above it, the API gives you more control, no rate limits, and no ceiling — making it the right choice for any production workload.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Context window cost warning:</strong> Every message in your conversation history is re-sent as input tokens on every new turn. A long conversation with 20 exchanges can cost 10× more per message than the first turn. For production apps: summarize old context instead of sending the full history.</div></div>`,
+exs:[
+{id:'m10e1',title:'Token counting exercise',
+prompt:'"Estimate approximately how many tokens this conversation has used so far (input + output combined). Then tell me: at Sonnet 4.6 rates, what would this conversation cost via the API?"',
+steps:['Have at least 5 back-and-forth exchanges in the chat panel first','Then send the prompt above','Use the calculator on this page to verify Claude\'s estimate','Try: paste a 500-word text and ask "how many tokens is this?" (expect ~375)','This builds intuition for the cost of different interaction patterns']},
+{id:'m10e2',title:'Cost optimization audit',
+prompt:'"I\'m building an app that does [describe it]. Each request has about [X] input tokens and [Y] output tokens, running [Z] times per day. Recommend the optimal model, whether to use caching or batch API, and estimate monthly cost before and after optimization."',
+steps:['Describe a real or hypothetical app you want to build with Claude','Send the prompt with realistic numbers for your use case','Use the calculator above to verify or challenge Claude\'s estimates','Ask: "How would I architect this to cut costs by 80% without reducing quality?"','This is the cost analysis pattern used by every production Claude deployment']}
+]}
+];
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+const ST = JSON.parse(localStorage.getItem('cm2-state')||'{}');
+function ms(id){ if(!ST[id]) ST[id]={scrolled:false,exs:{},done:false}; return ST[id]; }
+function save(){ localStorage.setItem('cm2-state',JSON.stringify(ST)); }
+
+function checkDone(id){
+  const m=MODS.find(x=>x.id===id), s=ms(id);
+  if(s.done) return;
+  if(s.scrolled && m.exs.every(e=>s.exs[e.id])){
+    s.done=true; save(); refreshUI(); toast('Module '+m.n+' completed: '+m.title);
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// RENDER
+// ════════════════════════════════════════════════════════
+function init(){
+  renderNav(); renderTOC(); renderModules(); refreshUI();
+  const saved=localStorage.getItem('cm2-theme');
+  if(saved){ document.documentElement.dataset.theme=saved; updateThemeIcon(); }
+}
+
+function renderNav(){
+  document.getElementById('nav-list').innerHTML=MODS.map(m=>{
+    const s=ms(m.id);
+    return `<div class="nav-item${s.done?' completed':''}" id="nv-${m.id}" onclick="goto('${m.id}')">
+      <div class="nav-check${s.done?' done':''}">${s.done?'<i class="ti ti-check" style="font-size:10px"></i>':m.n}</div>
+      <span>${m.title}</span></div>`;
+  }).join('');
+}
+
+function renderTOC(){
+  document.getElementById('toc-grid').innerHTML=MODS.map(m=>
+    `<a class="toc-link" onclick="goto('${m.id}')"><span class="toc-num">${m.n}</span>${m.title}</a>`
+  ).join('');
+}
+
+function renderModules(){
+  const root=document.getElementById('modules-root');
+  root.innerHTML=MODS.map(m=>{
+    const s=ms(m.id);
+    const exHtml=m.exs.map(e=>{
+      const done=!!s.exs[e.id];
+      return `<div class="exercise" id="ex-${e.id}">
+<div class="ex-head">
+  <span class="ex-label"><i class="ti ti-test-pipe"></i> Exercise ${m.n} — ${e.title}</span>
+  <div class="ex-check${done?' done':''}" onclick="toggleEx('${m.id}','${e.id}')" title="Mark complete">
+    ${done?'<i class="ti ti-check" style="font-size:12px"></i>':''}</div>
+</div>
+<div class="ex-title">${e.title}</div>
+<div class="ex-body">
+  <ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+  <div class="ex-prompt">${e.prompt}</div>
+</div></div>`;
+    }).join('');
+
+    return `<div class="module" id="${m.id}" data-mid="${m.id}">
+<div class="mod-header">
+  <div class="mod-num${s.done?' done':''}" id="mn-${m.id}">${s.done?'<i class="ti ti-check" style="font-size:15px"></i>':m.n}</div>
+  <div><div class="mod-title">${m.title}</div><div class="mod-sub">${m.sub}</div></div>
+  <div class="mod-done-badge${s.done?' show':''}" id="mb-${m.id}"><i class="ti ti-check"></i> Completed</div>
+</div>
+<div class="mod-body">${m.content}</div>
+${exHtml}
+<div class="sec-end" data-sentinel="${m.id}">End of Module ${m.n}</div>
+<hr class="divider">
+</div>`;
+  }).join('');
+
+  // Scroll sentinel observer
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id=e.target.dataset.sentinel, s=ms(id);
+        if(!s.scrolled){ s.scrolled=true; save(); checkDone(id); }
+      }
+    });
+  },{threshold:.6});
+  document.querySelectorAll('[data-sentinel]').forEach(el=>io.observe(el));
+
+  // Active nav observer
+  const nio=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+        const nv=document.getElementById('nv-'+e.target.dataset.mid);
+        if(nv) nv.classList.add('active');
+      }
+    });
+  },{threshold:.25});
+  document.querySelectorAll('.module').forEach(el=>nio.observe(el));
+
+  setTimeout(calc,200);
+}
+
+function refreshUI(){
+  const done=MODS.filter(m=>ms(m.id).done).length;
+  const pct=Math.round(done/MODS.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-lbl').textContent=done+' / '+MODS.length+' modules';
+
+  MODS.forEach(m=>{
+    const s=ms(m.id);
+    const nv=document.getElementById('nv-'+m.id);
+    const mn=document.getElementById('mn-'+m.id);
+    const mb=document.getElementById('mb-'+m.id);
+    if(nv){
+      nv.className='nav-item'+(s.done?' completed':'');
+      const chk=nv.querySelector('.nav-check');
+      chk.className='nav-check'+(s.done?' done':'');
+      chk.innerHTML=s.done?'<i class="ti ti-check" style="font-size:10px"></i>':m.n;
+    }
+    if(mn){ mn.className='mod-num'+(s.done?' done':''); mn.innerHTML=s.done?'<i class="ti ti-check" style="font-size:15px"></i>':m.n; }
+    if(mb) mb.className='mod-done-badge'+(s.done?' show':'');
+    m.exs.forEach(e=>{
+      const el=document.getElementById('ex-'+e.id);
+      if(!el) return;
+      const chk=el.querySelector('.ex-check');
+      chk.className='ex-check'+(s.exs[e.id]?' done':'');
+      chk.innerHTML=s.exs[e.id]?'<i class="ti ti-check" style="font-size:12px"></i>':'';
+    });
+  });
+}
+
+function toggleEx(mid,eid){
+  const s=ms(mid); s.exs[eid]=!s.exs[eid]; save(); refreshUI(); checkDone(mid);
+}
+function goto(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}); }
+function resetProgress(){ if(confirm('Reset all progress?')){ Object.keys(ST).forEach(k=>delete ST[k]); save(); location.reload(); } }
+
+// ════════════════════════════════════════════════════════
+// CALCULATOR
+// ════════════════════════════════════════════════════════
+function calc(){
+  const P={h:[1,5],s:[3,15],o:[5,25]};
+  const model=document.getElementById('cm')?.value||'s';
+  const inp=+document.getElementById('ci')?.value||1000;
+  const out=+document.getElementById('co')?.value||500;
+  const req=+document.getElementById('cr')?.value||1000;
+  const disc=document.getElementById('cd')?.value||'none';
+  const [ip,op]=P[model];
+  let ic=(inp/1e6)*ip, oc=(out/1e6)*op;
+  if(disc==='batch'){ ic*=.5; oc*=.5; }
+  else if(disc==='cache'){ ic*=.1; }
+  else if(disc==='both'){ ic*=.05; oc*=.5; }
+  const pr=ic+oc, mo=pr*req, mil=pr*1e6;
+  const f=n=>n<.001?'$'+n.toFixed(5):n<.01?'$'+n.toFixed(4):n<1?'$'+n.toFixed(3):'$'+n.toFixed(2);
+  document.getElementById('r-req').textContent=f(pr);
+  document.getElementById('r-mo').textContent=f(mo);
+  document.getElementById('r-mil').textContent=f(mil);
+}
+
+// ════════════════════════════════════════════════════════
+// THEME
+// ════════════════════════════════════════════════════════
+function toggleTheme(){
+  const isDark=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=isDark?'light':'dark';
+  localStorage.setItem('cm2-theme',document.documentElement.dataset.theme);
+  updateThemeIcon();
+}
+function updateThemeIcon(){
+  const isDark=document.documentElement.dataset.theme==='dark';
+  const btn=document.getElementById('theme-btn');
+  if(btn) btn.querySelector('i').className='ti ti-'+(isDark?'sun':'moon');
+}
+
+// ════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════
+function toast(msg){
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=`<i class="ti ti-check" style="font-size:15px"></i>${msg}`;
+  document.body.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .4s'; setTimeout(()=>el.remove(),400); },2500);
+}
+
+// ════════════════════════════════════════════════════════
+// CHAT
+// ════════════════════════════════════════════════════════
+let KEY=localStorage.getItem('cm2-key')||'';
+let HIST=[];
+let BUSY=false;
+
+function toggleChat(){
+  const p=document.getElementById('chat-panel');
+  const ov=document.getElementById('overlay');
+  const isOpen=p.classList.contains('mobile-open');
+  if(isOpen){ p.classList.remove('mobile-open'); ov.classList.remove('show'); }
+  else { p.classList.add('mobile-open'); ov.classList.add('show'); }
+}
+function closeAll(){
+  document.getElementById('chat-panel').classList.remove('mobile-open');
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function renderChat(){
+  const inner=document.getElementById('chat-inner');
+  if(!KEY){
+    inner.innerHTML=`<div class="apikey-form">
+<i class="ti ti-robot" style="font-size:36px;color:var(--accent)"></i>
+<h3>Connect to Claude</h3>
+<p>Enter your Anthropic API key to practice exercises live in this panel — directly alongside each module.</p>
+<input class="apikey-input" type="password" id="key-inp" placeholder="sk-ant-api03-...">
+<button class="apikey-btn" onclick="saveKey()">Connect &amp; Start Practicing</button>
+<p class="apikey-warn"><i class="ti ti-lock" style="font-size:11px"></i> Your key is stored only in your browser's localStorage and sent exclusively to Anthropic's API — nowhere else.</p>
+<p class="apikey-warn" style="margin-top:6px">Get your API key at <strong>console.anthropic.com</strong> → API Keys</p>
+</div>`;
+  } else {
+    inner.innerHTML=`<div class="chat-msgs" id="chat-msgs">
+<div class="msg assistant">
+  <div class="msg-role">Claude</div>
+  <div class="msg-bubble">Hi! I'm here to help you practice the exercises from this guide. Ask me anything, or paste a prompt from any exercise to try it live.\n\nModel: claude-sonnet-4-6 · Ready to help.</div>
+</div></div>
+<div class="chat-input-area">
+<div class="chat-hint">
+  <i class="ti ti-info-circle" style="font-size:12px"></i>
+  Practice exercises as you read each module
+  <button class="link-btn" onclick="clearChat()" style="margin-left:auto">Clear</button>
+  <button class="link-btn red" onclick="signOut()">Sign out</button>
+</div>
+<div class="chat-row">
+  <textarea class="chat-ta" id="chat-ta" placeholder="Type or paste a prompt from an exercise..." rows="1"
+    onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"
+    oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,96)+'px'"></textarea>
+  <button class="chat-send" id="chat-btn" onclick="send()"><i class="ti ti-send"></i></button>
+</div></div>`;
+    document.getElementById('chat-dot').className='chat-dot on';
+  }
+}
+
+function saveKey(){
+  const k=(document.getElementById('key-inp')?.value||'').trim();
+  if(!k.startsWith('sk-')){ alert('Please enter a valid Anthropic API key (starts with sk-)'); return; }
+  KEY=k; localStorage.setItem('cm2-key',KEY); renderChat();
+}
+function signOut(){ KEY=''; localStorage.removeItem('cm2-key'); HIST=[]; document.getElementById('chat-dot').className='chat-dot'; renderChat(); }
+function clearChat(){ HIST=[]; renderChat(); }
+
+async function send(){
+  if(BUSY) return;
+  const ta=document.getElementById('chat-ta');
+  const msg=ta?.value.trim(); if(!msg) return;
+  BUSY=true; ta.value=''; ta.style.height='auto';
+  document.getElementById('chat-btn').disabled=true;
+  HIST.push({role:'user',content:msg});
+  addMsg('user',msg);
+
+  const typing=document.createElement('div');
+  typing.className='msg assistant';
+  typing.innerHTML='<div class="msg-role">Claude</div><div class="msg-bubble"><div class="typing-wrap"><span></span><span></span><span></span></div></div>';
+  document.getElementById('chat-msgs').appendChild(typing);
+  scrollBottom();
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':KEY,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-allow-browser-usage':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1024,
+        system:`You are Claude, acting as a hands-on practice partner for someone reading the "Claude Mastery Guide" — a 10-module interactive guide covering: prompting, tools, artifacts, agentic workflows, memory, multi-agent systems, real-world use cases, expert tips, and token/cost optimization.
+
+Help the user practice exercises, understand concepts, and experiment with prompts. Be concise, practical, and encouraging. When showing prompt examples, use backtick code blocks. When the user pastes a prompt exercise, engage with it naturally — don't just explain it. Today's date: ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}.`,
+        messages:HIST
+      })
+    });
+    typing.remove();
+    if(!res.ok){
+      const err=await res.json().catch(()=>({}));
+      HIST.pop();
+      addMsg('assistant','⚠️ Error ('+res.status+'): '+(err?.error?.message||'Unknown error')+(res.status===401?'\n\nYour API key may be invalid or expired. Sign out and try again.':''));
+    } else {
+      const data=await res.json();
+      const text=data.content.map(c=>c.text||'').join('');
+      HIST.push({role:'assistant',content:text});
+      addMsg('assistant',text);
+    }
+  } catch(err){
+    typing.remove(); HIST.pop();
+    addMsg('assistant','⚠️ Network error. Make sure you\'re on a live server (not file://) or deploy this guide to a hosting service. See README.md for setup instructions.');
+  }
+  BUSY=false;
+  const btn=document.getElementById('chat-btn');
+  if(btn) btn.disabled=false;
+  document.getElementById('chat-ta')?.focus();
+}
+
+function addMsg(role,text){
+  const msgs=document.getElementById('chat-msgs'); if(!msgs) return;
+  const el=document.createElement('div');
+  el.className='msg '+role;
+  const html=text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/`([^`\n]+)`/g,'<code style="background:var(--bg3);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:11.5px">$1</code>')
+    .replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+  el.innerHTML=`<div class="msg-role">${role==='user'?'You':'Claude'}</div><div class="msg-bubble">${html}</div>`;
+  msgs.appendChild(el);
+  scrollBottom();
+}
+function scrollBottom(){
+  const el=document.getElementById('chat-msgs');
+  if(el) setTimeout(()=>{el.scrollTop=el.scrollHeight;},40);
+}
+
+// ════════════════════════════════════════════════════════
+// BOOT
+// ════════════════════════════════════════════════════════
+init();
+renderChat();
+</script>
+</body>
+</html>

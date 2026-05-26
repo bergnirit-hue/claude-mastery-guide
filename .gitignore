@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if using a local server)
+node_modules/
+.npm
+
+# Deployment
+.vercel/
+.netlify/
+
+# Env / secrets — NEVER commit API keys
+.env
+.env.local
+.env.*
