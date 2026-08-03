@@ -1,8 +1,8 @@
 # Claude Mastery Guide
 
-> **A complete, interactive guide to mastering Claude and Agentic AI** — 10 modules, 20 exercises, 40+ tips, a live token cost calculator, and a built-in Claude chat panel for practicing exercises as you read.
+> **A complete, interactive guide to mastering Claude and Agentic AI** — 12 modules, 21 exercises, 45+ tips, a live token cost calculator, and a built-in Claude chat panel for practicing exercises as you read.
 
-![Modules](https://img.shields.io/badge/modules-10-7F77DD) ![Exercises](https://img.shields.io/badge/exercises-20-0F6E56) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Modules](https://img.shields.io/badge/modules-12-7F77DD) ![Exercises](https://img.shields.io/badge/exercises-21-0F6E56) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ---
 
@@ -19,7 +19,9 @@
 | 07 | Multi-agent systems — orchestrators, MCP, Claude-in-Claude |
 | 08 | Real-world use cases — writing, analysis, strategy |
 | 09 | Expert tips & tricks — meta-prompting, self-critique loops |
-| **10** | **Tokens, costs & optimization — calculator included** |
+| 10 | Tokens, costs & optimization — calculator included |
+| 11 | The Claude model family — Haiku, Sonnet 5, Opus 5, Fable 5, thinking & effort |
+| **12** | **Agent Skills — package a workflow once, reuse it everywhere** |
 
 ### Features
 - ✅ **Progress tracking** — check off exercises, auto-complete modules on scroll

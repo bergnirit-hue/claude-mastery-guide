@@ -468,7 +468,7 @@ input, select, textarea { font-family: var(--font); }
   <div class="sb-header">
     <div class="sb-logo"><i class="ti ti-sparkles"></i> Claude Mastery</div>
     <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="prog-lbl" id="prog-lbl">0 / 10 modules</div>
+    <div class="prog-lbl" id="prog-lbl">0 / 12 modules</div>
   </div>
   <nav class="nav-list" id="nav-list"></nav>
   <div class="sb-footer">
@@ -483,12 +483,12 @@ input, select, textarea { font-family: var(--font); }
   <div class="content">
 
     <div class="hero">
-      <p class="hero-eye">Complete Mastery Guide · 10 Modules · Built for Claude.ai</p>
+      <p class="hero-eye">Complete Mastery Guide · 12 Modules · Built for Claude.ai</p>
       <h1>Become an Expert in<br><span>Claude &amp; Agentic AI</span></h1>
       <p class="hero-desc">A practical, hands-on guide covering how Claude thinks, all its tools and capabilities, agentic workflows, multi-agent systems, the economics of tokens, and how to leverage everything for real work.</p>
       <div class="badges">
-        <span class="badge b-p"><i class="ti ti-books"></i>&nbsp;10 Modules</span>
-        <span class="badge b-t"><i class="ti ti-checkup-list"></i>&nbsp;20 Exercises</span>
+        <span class="badge b-p"><i class="ti ti-books"></i>&nbsp;12 Modules</span>
+        <span class="badge b-t"><i class="ti ti-checkup-list"></i>&nbsp;21 Exercises</span>
         <span class="badge b-a"><i class="ti ti-bulb"></i>&nbsp;40+ Tips</span>
         <span class="badge b-c"><i class="ti ti-robot"></i>&nbsp;Agentic AI</span>
         <span class="badge b-b"><i class="ti ti-calculator"></i>&nbsp;Token Calculator</span>
@@ -534,12 +534,12 @@ const MODS = [
 content:`<p>Claude is a large language model (LLM) trained by Anthropic using Constitutional AI. At its core, it predicts the most helpful, accurate, and safe response given everything in its <strong>context window</strong> — the complete conversation history, uploaded files, tool results, and system instructions, all in one pass.</p>
 <p>Unlike a search engine, Claude doesn't "look things up" in real time. It draws on patterns from training, then applies reasoning to produce responses. This means it can write, code, analyze, and plan — but its knowledge has a cutoff date and it can make errors on very recent facts.</p>
 <div class="cards">
-<div class="card"><div class="card-ico"><i class="ti ti-brain"></i></div><div class="card-lbl">Context window</div><div class="card-desc">Everything Claude "sees" in one conversation. Current models handle 200k+ tokens — roughly 150k words — in a single pass.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-brain"></i></div><div class="card-lbl">Context window</div><div class="card-desc">Everything Claude "sees" in one conversation. Current flagship models handle up to 1M tokens — roughly 750k words — in a single pass (Haiku: 200k).</div></div>
 <div class="card"><div class="card-ico"><i class="ti ti-shield-check"></i></div><div class="card-lbl">Constitutional AI</div><div class="card-desc">Anthropic trains Claude with a set of values to decline harmful requests and be genuinely helpful — not just agreeable.</div></div>
 <div class="card"><div class="card-ico"><i class="ti ti-bolt-off"></i></div><div class="card-lbl">No persistent memory</div><div class="card-desc">Each conversation starts fresh by default. Memory tools bridge sessions, but Claude doesn't remember you automatically.</div></div>
-<div class="card"><div class="card-ico"><i class="ti ti-calendar-event"></i></div><div class="card-lbl">Knowledge cutoff</div><div class="card-desc">Training ended mid-2025. For recent events, enable web search. For reasoning, writing, and deep knowledge — Claude excels.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-calendar-event"></i></div><div class="card-lbl">Knowledge cutoff</div><div class="card-desc">Training data runs into 2025 (exact cutoff varies by model). For recent events, enable web search. For reasoning, writing, and deep knowledge — Claude excels.</div></div>
 </div>
-<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Mental model tip:</strong> Think of Claude as a brilliant collaborator who has read almost everything ever written, but has been offline since mid-2025. Give it context about recent events, your situation, and your goals — and it performs dramatically better.</div></div>`,
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Mental model tip:</strong> Think of Claude as a brilliant collaborator who has read almost everything ever written, but has been offline since its training cutoff in 2025. Give it context about recent events, your situation, and your goals — and it performs dramatically better.</div></div>`,
 exs:[
 {id:'m1e1',title:'Test the context window',
 prompt:'"I want to understand how you work. When I send you a message, what happens? Walk me through your process step by step."',
@@ -713,17 +713,19 @@ content:`<p>Every interaction with Claude is measured in <strong>tokens</strong>
 
 <p>There are two billing types: <strong>input tokens</strong> (everything you send: your prompt, conversation history, uploaded files, system instructions) and <strong>output tokens</strong> (Claude's response). <strong>Output tokens cost 5× more than input tokens</strong> across all current models.</p>
 
-<h3>Current Pricing (May 2026)</h3>
+<h3>Current Pricing (August 2026)</h3>
 <table class="price-table">
 <thead><tr><th>Model</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Best for</th></tr></thead>
 <tbody>
-<tr><td><strong>Claude Haiku 4.5</strong></td><td class="best">$1.00</td><td class="best">$5.00</td><td>High-volume simple tasks, classification, extraction</td></tr>
-<tr><td><strong>Claude Sonnet 4.6</strong></td><td class="accent">$3.00</td><td class="accent">$15.00</td><td>Most production workloads, writing, analysis</td></tr>
-<tr><td><strong>Claude Opus 4.7</strong></td><td>$5.00</td><td>$25.00</td><td>Complex reasoning, highest quality, nuanced tasks</td></tr>
+<tr><td><strong>Claude Haiku 4.5</strong></td><td class="best">$1.00</td><td class="best">$5.00</td><td>High-volume simple tasks, classification, extraction (200k context)</td></tr>
+<tr><td><strong>Claude Sonnet 5</strong></td><td class="accent">$3.00</td><td class="accent">$15.00</td><td>Most production workloads, coding, agentic work — near-Opus quality at Sonnet cost</td></tr>
+<tr><td><strong>Claude Opus 5</strong></td><td>$5.00</td><td>$25.00</td><td>Complex agentic coding, long-horizon and enterprise work</td></tr>
+<tr><td><strong>Claude Fable 5</strong></td><td>$10.00</td><td>$50.00</td><td>The most demanding reasoning and long-horizon autonomous work</td></tr>
 </tbody>
 </table>
+<p style="font-size:12px;color:var(--t3);margin:-.4rem 0 1.2rem">All current flagship models have a 1M-token context window. Sonnet 5 launched with promotional pricing of $2 / $10 per 1M through Aug 31, 2026, then moves to the $3 / $15 shown above.</p>
 
-<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Output costs 5×:</strong> A 1,000-token input costs $0.003 on Sonnet. A 1,000-token output costs $0.015. Shorter, more focused prompts that generate concise outputs are always more economical — and often better quality.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Output costs 5×:</strong> A 1,000-token input costs $0.003 on Sonnet 5. A 1,000-token output costs $0.015. Shorter, more focused prompts that generate concise outputs are always more economical — and often better quality.</div></div>
 
 <h3>Cost-Saving Levers</h3>
 <div class="cards">
@@ -740,8 +742,9 @@ content:`<p>Every interaction with Claude is measured in <strong>tokens</strong>
 <div class="calc-field"><label>Model</label>
 <select id="cm" onchange="calc()">
 <option value="h">Haiku 4.5 ($1/$5)</option>
-<option value="s" selected>Sonnet 4.6 ($3/$15)</option>
-<option value="o">Opus 4.7 ($5/$25)</option>
+<option value="s" selected>Sonnet 5 ($3/$15)</option>
+<option value="o">Opus 5 ($5/$25)</option>
+<option value="f">Fable 5 ($10/$50)</option>
 </select></div>
 <div class="calc-field"><label>Input tokens / request</label><input type="number" id="ci" value="1000" min="1" oninput="calc()"></div>
 <div class="calc-field"><label>Output tokens / request</label><input type="number" id="co" value="500" min="1" oninput="calc()"></div>
@@ -763,15 +766,57 @@ content:`<p>Every interaction with Claude is measured in <strong>tokens</strong>
 </div>
 </div>
 
-<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Subscription vs API:</strong> The break-even between Claude Pro (~$20/mo) and direct API billing is ~3.7M Sonnet tokens/month. Below that, Pro wins. Above it, the API gives you more control, no rate limits, and no ceiling — making it the right choice for any production workload.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Subscription vs API:</strong> The break-even between Claude Pro (~$20/mo) and direct API billing is roughly a few million Sonnet 5 tokens/month. Below that, Pro wins. Above it, the API gives you more control, no rate limits, and no ceiling — making it the right choice for any production workload.</div></div>
 <div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Context window cost warning:</strong> Every message in your conversation history is re-sent as input tokens on every new turn. A long conversation with 20 exchanges can cost 10× more per message than the first turn. For production apps: summarize old context instead of sending the full history.</div></div>`,
 exs:[
 {id:'m10e1',title:'Token counting exercise',
-prompt:'"Estimate approximately how many tokens this conversation has used so far (input + output combined). Then tell me: at Sonnet 4.6 rates, what would this conversation cost via the API?"',
+prompt:'"Estimate approximately how many tokens this conversation has used so far (input + output combined). Then tell me: at Sonnet 5 rates, what would this conversation cost via the API?"',
 steps:['Have at least 5 back-and-forth exchanges in the chat panel first','Then send the prompt above','Use the calculator on this page to verify Claude\'s estimate','Try: paste a 500-word text and ask "how many tokens is this?" (expect ~375)','This builds intuition for the cost of different interaction patterns']},
 {id:'m10e2',title:'Cost optimization audit',
 prompt:'"I\'m building an app that does [describe it]. Each request has about [X] input tokens and [Y] output tokens, running [Z] times per day. Recommend the optimal model, whether to use caching or batch API, and estimate monthly cost before and after optimization."',
 steps:['Describe a real or hypothetical app you want to build with Claude','Send the prompt with realistic numbers for your use case','Use the calculator above to verify or challenge Claude\'s estimates','Ask: "How would I architect this to cut costs by 80% without reducing quality?"','This is the cost analysis pattern used by every production Claude deployment']}
+]},
+
+{id:'m11',n:'11',title:'The Claude Model Family',sub:'Which model to reach for — and why they differ',col:'b-b',
+content:`<p>Claude isn't one model — it's a family, and picking the right member is one of the highest-leverage decisions you make. Every model shares the same core abilities, but they trade off <strong>speed, cost, and raw capability</strong> differently. As of 2026, the current lineup spans four active tiers.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-bolt"></i></div><div class="card-lbl">Haiku 4.5</div><div class="card-desc">Fastest and cheapest ($1/$5 per 1M). 200k context. Ideal for high-volume, latency-sensitive, or simple tasks: classification, extraction, routing, quick lookups.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-scale-outline"></i></div><div class="card-lbl">Sonnet 5</div><div class="card-desc">The balanced default ($3/$15, 1M context). Near-Opus quality on coding and agentic work at a fraction of the cost. The default model on Free and Pro plans.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-diamond"></i></div><div class="card-lbl">Opus 5</div><div class="card-desc">The workhorse for complex agentic coding, long-horizon autonomy, and enterprise deliverables ($5/$25, 1M context). Strongest where the task is genuinely hard.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-crown"></i></div><div class="card-lbl">Fable 5</div><div class="card-desc">The most capable widely released model ($10/$50, 1M context) — for the most demanding reasoning and multi-hour autonomous work. Reach for it only when Opus isn't enough.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>What about 4.6, 4.7, 4.8?</strong> These cards show the <em>current pick</em> for each tier — the one you'd actually choose. Anthropic keeps earlier point releases (Opus 4.6 / 4.7 / 4.8, Sonnet 4.6) active too, at the same price as their 5-series successor. They matter mainly to API developers who "pin" a specific version for reproducibility. Haiku's current release is 4.5 — there's no Haiku 5 yet. For picking a model to use, the four above are what you need.</div></div>
+<h3>Thinking &amp; effort — the other half of the story</h3>
+<p>Newer models don't just answer — they can <strong>think first</strong>. Two controls shape this, and understanding them explains most quality differences you'll notice:</p>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Adaptive thinking:</strong> Modern Claude models decide on their own when a problem needs step-by-step reasoning and how much. For agentic work they interleave it — think, call a tool, read the result, think again. You mostly get this for free; on the API it's the <code>adaptive</code> thinking mode.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Effort levels:</strong> On the API and in Claude Code you can dial reasoning depth from <strong>low → medium → high → xhigh → max</strong>. Higher effort means deeper reasoning and more tokens (higher cost, slower); lower effort is cheaper and faster. <code>xhigh</code> is the sweet spot for hard coding/agentic tasks; <code>low</code>/<code>medium</code> handle routine work well.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>How to choose:</strong> Start with Sonnet 5 for almost everything. Drop to Haiku for cheap high-volume work; step up to Opus 5 (or Fable 5) only when you hit a genuine capability ceiling — a hard refactor, deep research, or a long autonomous run. Don't pay for Opus when Sonnet already nails it.</div></div>`,
+exs:[
+{id:'m11e1',title:'Same task, two models',
+prompt:'Pick a genuinely hard reasoning or coding task. Run it once on a fast model (Haiku or Sonnet) and once on Opus. Compare depth, accuracy, and how long each takes.',
+steps:['Choose a task with a clear right answer (a tricky bug, a multi-step logic puzzle, a nuanced analysis)','Run it on Sonnet 5, then switch the model picker and run the identical prompt on Opus 5','Note where the outputs differ — Opus usually shows deeper reasoning on genuinely hard tasks','Ask yourself: was the upgrade worth the extra cost and latency here?','This builds real intuition for when a bigger model actually earns its price']},
+{id:'m11e2',title:'Feel the effect of thinking',
+prompt:'"Solve this step by step, thinking carefully before you answer:" — then give a hard multi-step problem. Compare against asking the same question with no thinking cue.',
+steps:['Ask a hard problem plainly first and note the answer','Re-ask with an explicit "think step by step / reason carefully before answering" instruction','Notice the difference in accuracy and the visible reasoning','On the API or Claude Code, try raising the effort level (e.g. high or xhigh) for the same task','This shows why reasoning depth — not just model size — drives quality']}
+]},
+
+{id:'m12',n:'12',title:'Agent Skills',sub:'Package a workflow once, reuse it everywhere',col:'b-t',
+content:`<p>An <strong>Agent Skill</strong> is a reusable capability module — a folder with a <code>SKILL.md</code> file (plus optional scripts and resources) that teaches Claude how to do a specific task well. Claude loads a skill automatically whenever a task matches its description, so you encode a workflow <em>once</em> and get consistent results across every surface.</p>
+<div class="cards">
+<div class="card"><div class="card-ico"><i class="ti ti-file-stack"></i></div><div class="card-lbl">Pre-built skills</div><div class="card-desc">Anthropic ships skills for creating polished .pptx, .xlsx, .docx, and .pdf files. Ask for a spreadsheet or deck and Claude uses them automatically.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-puzzle"></i></div><div class="card-lbl">Custom skills</div><div class="card-desc">Write your own: your brand voice, a report template, a code-review checklist, a data-cleaning pipeline. One SKILL.md captures the how-to.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-transform"></i></div><div class="card-lbl">Works everywhere</div><div class="card-desc">The same skill runs on Claude.ai, in Claude Code, and via the API — no separate logic to maintain per surface.</div></div>
+<div class="card"><div class="card-ico"><i class="ti ti-stack-2"></i></div><div class="card-lbl">Progressive disclosure</div><div class="card-desc">Only the skill's short description sits in context by default; Claude reads the full instructions only when the task actually calls for it — keeping prompts lean.</div></div>
+</div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Skills vs. prompts vs. Projects:</strong> A prompt guides one message. A Project holds persistent context for a body of work. A Skill packages a repeatable <em>procedure</em> Claude invokes on its own whenever it's relevant — the difference between telling Claude what to do each time and giving it a playbook it reaches for automatically.</div></div>
+<div class="tip"><i class="ti ti-bulb tip-ico"></i><div class="tip-body"><strong>Power move:</strong> Take your single most repeated multi-step task, and write it up as a SKILL.md — trigger description, steps, and an example of good output. From then on Claude applies your standard automatically instead of you re-explaining it every session.</div></div>`,
+exs:[
+{id:'m12e1',title:'Use a pre-built skill',
+prompt:'"Create a 5-slide investor-update deck as a .pptx: title, traction, product, roadmap, and the ask. Use a clean, professional layout." Then: "Now export the same content as a one-page PDF summary."',
+steps:['Send the prompt above and download the generated .pptx','Notice Claude produced a real file, not just text — that\'s the pptx skill at work','Ask for the PDF version and compare','Iterate: "make the traction slide a bar chart" — skills support in-place refinement','This is how document-heavy work gets automated end to end']},
+{id:'m12e2',title:'Design your own skill',
+prompt:'"Help me write a SKILL.md for [a task you do repeatedly]. Include: a one-line description of when to trigger it, the step-by-step procedure, any rules or constraints, and one example of ideal output."',
+steps:['Identify a multi-step task you explain to Claude over and over','Send the prompt above so Claude drafts the skill definition with you','Refine the trigger description — this is what makes Claude reach for it at the right time','Save it (as a custom skill where available, or as a reusable prompt template)','You now have a repeatable playbook instead of re-briefing every time']}
 ]}
 ];
 
@@ -828,8 +873,8 @@ function renderModules(){
 </div>
 <div class="ex-title">${e.title}</div>
 <div class="ex-body">
-  <ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
   <div class="ex-prompt">${e.prompt}</div>
+  <ol>${e.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
 </div></div>`;
     }).join('');
 
@@ -911,7 +956,7 @@ function resetProgress(){ if(confirm('Reset all progress?')){ Object.keys(ST).fo
 // CALCULATOR
 // ════════════════════════════════════════════════════════
 function calc(){
-  const P={h:[1,5],s:[3,15],o:[5,25]};
+  const P={h:[1,5],s:[3,15],o:[5,25],f:[10,50]};
   const model=document.getElementById('cm')?.value||'s';
   const inp=+document.getElementById('ci')?.value||1000;
   const out=+document.getElementById('co')?.value||500;
@@ -991,7 +1036,7 @@ function renderChat(){
     inner.innerHTML=`<div class="chat-msgs" id="chat-msgs">
 <div class="msg assistant">
   <div class="msg-role">Claude</div>
-  <div class="msg-bubble">Hi! I'm here to help you practice the exercises from this guide. Ask me anything, or paste a prompt from any exercise to try it live.\n\nModel: claude-sonnet-4-6 · Ready to help.</div>
+  <div class="msg-bubble">Hi! I'm here to help you practice the exercises from this guide. Ask me anything, or paste a prompt from any exercise to try it live.\n\nModel: claude-sonnet-5 · Ready to help.</div>
 </div></div>
 <div class="chat-input-area">
 <div class="chat-hint">
@@ -1050,7 +1095,7 @@ async function send(){
       method:'POST',
       headers,
       body:JSON.stringify({
-        model:'claude-sonnet-4-5',
+        model:'claude-sonnet-5',
         max_tokens:1024,
         system:`You are Claude, acting as a hands-on practice partner for someone reading the "Claude Mastery Guide" — a 10-module interactive guide covering: prompting, tools, artifacts, agentic workflows, memory, multi-agent systems, real-world use cases, expert tips, and token/cost optimization.
 
